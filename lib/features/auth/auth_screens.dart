@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../config.dart';
 import '../../core/theme/verdant_theme.dart';
 import '../../core/widgets/plant_view.dart';
 import '../../core/widgets/ui.dart';
@@ -112,8 +113,8 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _form = GlobalKey<FormState>();
-  final _email = TextEditingController(text: kDebugMode ? kDemoEmail : '');
-  final _password = TextEditingController(text: kDebugMode ? kDemoPassword : '');
+  final _email = TextEditingController(text: kDebugMode && kShowDemoHints ? kDemoEmail : '');
+  final _password = TextEditingController(text: kDebugMode && kShowDemoHints ? kDemoPassword : '');
   bool _busy = false;
   String? _error;
 
@@ -180,7 +181,7 @@ class _LoginScreenState extends State<LoginScreen> {
             child: const Text('New here? Create an account'),
           ),
         ),
-        if (kDebugMode)
+        if (kDebugMode && kShowDemoHints)
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Text('Demo: $kDemoEmail / $kDemoPassword', textAlign: TextAlign.center, style: context.text.bodySmall),
@@ -381,7 +382,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     onPressed: _busy ? null : () => _run(() => auth.requestPasswordReset(_email.text), _ResetStep.verify),
                     child: const Text('Resend code'),
                   ),
-                  if (kDebugMode) Text('Demo code: $kDemoResetCode', textAlign: TextAlign.center, style: context.text.bodySmall),
+                  if (kDebugMode && kShowDemoHints) Text('Demo code: $kDemoResetCode', textAlign: TextAlign.center, style: context.text.bodySmall),
                 ],
                 if (_step == _ResetStep.done) ...[
                   FilledButton(
