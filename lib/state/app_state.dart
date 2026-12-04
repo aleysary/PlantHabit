@@ -112,6 +112,16 @@ class AppState extends ChangeNotifier {
   AppSettings settings = const AppSettings();
   bool loading = false;
 
+  /// True right after a sign-in or registration, so the onboarding tour shows
+  /// before the dashboard. Restoring a saved session does not set it.
+  bool showTour = false;
+
+  void finishTour() {
+    if (!showTour) return;
+    showTour = false;
+    notifyListeners();
+  }
+
   // ---------------------------------------------------------------- derived
   List<Habit> get habits => _habits;
   List<Habit> get activeHabits => _habits.where((h) => h.isActive).toList();
@@ -207,23 +217,32 @@ class AppState extends ChangeNotifier {
 
   // ------------------------------------------------------------------- auth
   Future<void> bootstrap() async {
-    final u = await auth.currentUser();
-    if (u == null) {
-      status = AuthStatus.signedOut;
-      notifyListeners();
-    } else {
-      await _loadFor(u);
+    try {
+      final u = await auth.currentUser();
+      if (u != null) {
+        await _loadFor(u);
+        return;
+      }
+    } catch (_) {
+      // Couldn't restore the saved session (e.g. offline): show the welcome
+      // screen instead of hanging on the splash screen.
+      user = null;
+      loading = false;
     }
+    status = AuthStatus.signedOut;
+    notifyListeners();
   }
 
   Future<void> signIn(String email, String password) async {
     final u = await auth.signIn(email: email, password: password);
+    showTour = true;
     await _loadFor(u);
   }
 
   Future<void> register(String username, String email, String password) async {
     final u = await auth.register(
         username: username, email: email, password: password);
+    showTour = true;
     await _loadFor(u);
   }
 
@@ -234,6 +253,7 @@ class AppState extends ChangeNotifier {
     _completions = [];
     _badges = [];
     settings = const AppSettings();
+    showTour = false;
     status = AuthStatus.signedOut;
     notifyListeners();
   }

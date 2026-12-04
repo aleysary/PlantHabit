@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'core/theme/verdant_theme.dart';
 import 'features/auth/welcome_screen.dart';
+import 'features/onboarding/onboarding_tour.dart';
 import 'features/shell/home_shell.dart';
 import 'features/shell/splash_screen.dart';
 import 'state/app_state.dart';
@@ -41,6 +42,7 @@ class _AuthGateState extends State<AuthGate> {
   @override
   Widget build(BuildContext context) {
     final status = context.select<AppState, AuthStatus>((s) => s.status);
+    final showTour = context.select<AppState, bool>((s) => s.showTour);
     if (_last != null && _last != status) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         rootNavigatorKey.currentState?.popUntil((r) => r.isFirst);
@@ -50,8 +52,10 @@ class _AuthGateState extends State<AuthGate> {
     final child = switch (status) {
       AuthStatus.unknown => const SplashScreen(),
       AuthStatus.signedOut => const WelcomeScreen(),
+      AuthStatus.signedIn when showTour => const OnboardingTour(),
       AuthStatus.signedIn => const HomeShell(),
     };
-    return AnimatedSwitcher(duration: const Duration(milliseconds: 450), child: KeyedSubtree(key: ValueKey(status), child: child));
+    final key = status == AuthStatus.signedIn && showTour ? 'tour' : status.name;
+    return AnimatedSwitcher(duration: const Duration(milliseconds: 450), child: KeyedSubtree(key: ValueKey(key), child: child));
   }
 }

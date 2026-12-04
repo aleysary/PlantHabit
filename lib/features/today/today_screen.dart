@@ -456,22 +456,33 @@ class _EmptyGarden extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.end,
+              // Flexible lets each pot shrink on narrow screens instead of
+              // overflowing (PlantView sizes its width from an AspectRatio).
               children: const [
-                SizedBox(
-                    height: 120,
-                    child: PlantView(
-                        speciesId: 'echeveria', stage: 0, potId: 'terracotta')),
-                SizedBox(
-                    height: 190,
-                    child: PlantView(
-                        speciesId: 'monstera',
-                        stage: 1,
-                        potId: 'ivory',
-                        ambient: true)),
-                SizedBox(
-                    height: 120,
-                    child:
-                        PlantView(speciesId: 'tulip', stage: 0, potId: 'sage')),
+                Flexible(
+                  child: SizedBox(
+                      height: 120,
+                      child: PlantView(
+                          speciesId: 'echeveria',
+                          stage: 0,
+                          potId: 'terracotta')),
+                ),
+                Flexible(
+                  flex: 2,
+                  child: SizedBox(
+                      height: 190,
+                      child: PlantView(
+                          speciesId: 'monstera',
+                          stage: 1,
+                          potId: 'ivory',
+                          ambient: true)),
+                ),
+                Flexible(
+                  child: SizedBox(
+                      height: 120,
+                      child: PlantView(
+                          speciesId: 'tulip', stage: 0, potId: 'sage')),
+                ),
               ],
             ),
           ),
