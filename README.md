@@ -1,4 +1,4 @@
-# Verdant 🌱
+# PlantHabit 🌱
 
 **Grow a virtual garden by keeping your habits.** A Flutter + Dart starter for the habit-tracker project (Aley, Nurul, Alicia, Jeff). It covers all 26 user stories in the backlog, with 19 hand-tuned plant species, 6 growth stages each, and 6 pot styles.
 

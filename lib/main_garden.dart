@@ -39,7 +39,7 @@ class GardenOnlyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
     return MaterialApp(
-      title: 'Verdant · Garden',
+      title: 'PlantHabit · Garden',
       debugShowCheckedModeBanner: false,
       themeMode: state.themeMode,
       theme: VerdantTheme.build(brightness: Brightness.light, accent: state.accent, compact: state.settings.compact),

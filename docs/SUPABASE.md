@@ -1,4 +1,4 @@
-# Verdant on Supabase
+# PlantHabit on Supabase
 
 The app uses Supabase for real accounts and saved data. Turn it on or off with
 `kUseSupabase` in `lib/config.dart` (off = the offline demo with the demo login).

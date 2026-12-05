@@ -76,16 +76,16 @@ class _ShareSheetState extends State<_ShareSheet> {
         await Share.shareXFiles(
           [
             XFile.fromData(bytes.buffer.asUint8List(),
-                mimeType: 'image/png', name: 'verdant-garden.png')
+                mimeType: 'image/png', name: 'planthabit-garden.png')
           ],
           text: text,
-          subject: 'My Verdant garden',
+          subject: 'My PlantHabit garden',
         );
       } else {
-        await Share.share(text, subject: 'My Verdant garden');
+        await Share.share(text, subject: 'My PlantHabit garden');
       }
     } catch (_) {
-      await Share.share(text, subject: 'My Verdant garden');
+      await Share.share(text, subject: 'My PlantHabit garden');
     } finally {
       if (mounted) setState(() => _sharing = false);
     }
@@ -346,7 +346,7 @@ class ShareCard extends StatelessWidget {
 
 /// Plain-text version used for share text and email bodies.
 String buildShareText(AppState s, ShareSelection sel) {
-  final b = StringBuffer('🌱 My Verdant garden\n');
+  final b = StringBuffer('🌱 My PlantHabit garden\n');
   final h = sel.habitId == null ? null : s.habitById(sel.habitId!);
   if (sel.plant && h != null) {
     final sp = PlantCatalog.byId(s.speciesOf(h));
@@ -372,7 +372,7 @@ String buildShareText(AppState s, ShareSelection sel) {
         .toList();
     if (earned.isNotEmpty) b.writeln('\nBadges: ${earned.join(', ')}');
   }
-  b.write('\nGrow your own habits with Verdant.');
+  b.write('\nGrow your own habits with PlantHabit.');
   return b.toString();
 }
 
@@ -411,7 +411,7 @@ class _EmailShareScreenState extends State<EmailShareScreen> {
       await s.email.send(
         to: _to.text.trim(),
         subject:
-            '${s.user?.username ?? 'A friend'} shared their Verdant garden 🌱',
+            '${s.user?.username ?? 'A friend'} shared their PlantHabit garden 🌱',
         body:
             '${note.isEmpty ? '' : '$note\n\n'}${buildShareText(s, widget.selection)}',
       );

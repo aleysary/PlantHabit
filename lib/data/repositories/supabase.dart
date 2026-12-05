@@ -1,4 +1,4 @@
-// Supabase-backed implementations of the Verdant repositories.
+// Supabase-backed implementations of the PlantHabit repositories.
 //
 // Project: planthabit (https://ociixslvqzajnchgnwew.supabase.co)
 // Tables:  profiles, habits, completions, badges — every table has row level

@@ -86,7 +86,7 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 28),
           Center(child: SizedBox(height: 90, child: PlantView(speciesId: 'lucky_bamboo', stage: 3, potId: 'sage', ambient: s.settings.ambientMotion))),
           const SizedBox(height: 6),
-          Center(child: Text('Verdant ${s.updates.currentVersion}', style: context.text.bodySmall)),
+          Center(child: Text('PlantHabit ${s.updates.currentVersion}', style: context.text.bodySmall)),
         ],
       ),
     );

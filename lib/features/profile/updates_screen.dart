@@ -115,7 +115,7 @@ class _UpdatesScreenState extends State<UpdatesScreen> {
                           Icon(Icons.check_circle_rounded, size: 44, color: context.colors.primary),
                           const SizedBox(height: 10),
                           Text('You’re up to date', style: context.text.titleLarge),
-                          Text('Verdant ${_svc.currentVersion} is the latest version.', style: context.text.bodySmall),
+                          Text('PlantHabit ${_svc.currentVersion} is the latest version.', style: context.text.bodySmall),
                         ]),
                       ),
                     _ => VCard(

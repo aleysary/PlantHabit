@@ -4,7 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../core/theme/verdant_colors.dart';
 import '../../core/theme/verdant_theme.dart';
 
-/// Brand wordmark: "verdant" set in Fraunces italic with a lime seed dot.
+/// Brand wordmark: "PlantHabit" set in Fraunces italic with a lime seed dot.
 class VerdantWordmark extends StatelessWidget {
   const VerdantWordmark({super.key, this.size = 28, this.color});
   final double size;
@@ -16,7 +16,7 @@ class VerdantWordmark extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        Text('verdant',
+        Text('PlantHabit',
             style: GoogleFonts.fraunces(fontSize: size, fontStyle: FontStyle.italic, fontWeight: FontWeight.w600, letterSpacing: -size * 0.04, color: c, height: 1)),
         Padding(
           padding: EdgeInsets.only(left: size * 0.08, bottom: size * 0.12),

@@ -17,7 +17,7 @@ class VerdantApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
     return MaterialApp(
-      title: 'Verdant',
+      title: 'PlantHabit',
       debugShowCheckedModeBanner: false,
       navigatorKey: rootNavigatorKey,
       themeMode: state.themeMode,
